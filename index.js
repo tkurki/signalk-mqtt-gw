@@ -109,9 +109,7 @@ module.exports = function createPlugin(app) {
     if (server) {
       server.close();
       aedes.close();
-      if (ad) {
-        ad.stop();
-      }
+      stopAdvertisement();
     }
     app.debug("Aedes MQTT Plugin Stopped");
   };
@@ -283,8 +281,9 @@ module.exports = function createPlugin(app) {
 
     function onReady() {
       try {
-        const mdns = require('mdns');
-        ad = mdns.createAdvertisement(mdns.tcp('mqtt'), options.port);
+        const { Advertisement } = require('@astronautlabs/mdns');
+        ad = new Advertisement('_mqtt._tcp', port);
+        ad.on('error', err => app.error('mDNS advertisement failed: ' + err.message));
         ad.start();
         app.debug(
           'MQTT server is advertised on mDNS as mqtt.tcp://<hostname>:' + options.port
@@ -296,10 +295,18 @@ module.exports = function createPlugin(app) {
       onStop.push(_ => { 
         server.close()
         aedes.close()
-        if (ad) {
-          ad.stop();
-        }
+        stopAdvertisement();
       });
+    }
+  }
+
+  function stopAdvertisement() {
+    if (ad) {
+      // Already stopped if the advertisement failed
+      if (ad.state === 'started') {
+        ad.stop();
+      }
+      ad = undefined;
     }
   }
 

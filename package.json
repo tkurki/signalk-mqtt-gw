@@ -12,12 +12,10 @@
   "author": "teppo.kurki@iki,fi",
   "license": "ISC",
   "dependencies": {
+    "@astronautlabs/mdns": "^1.0.10",
     "aedes": "^0.51.0",
     "debug": "^2.3.2",
     "mqtt": "^5.3.5",
     "mqtt-jsonl-store": "^0.2.1"
-  },
-  "optionalDependencies": {
-    "mdns": "^2.7.2"
   }
 }

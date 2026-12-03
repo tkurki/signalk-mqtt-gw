@@ -3,7 +3,7 @@
 Signal K Node server plugin that functions as a gateway between MQTT and SK server.
 
 ## Local MQTT broker/server
-- All SK deltas data available from broker/server. The server is advertised via mdns/Bonjour if available
+- All SK deltas data available from broker/server. The server is advertised via mDNS
 ## MQTT Client
 - Send user selectable deltas (vessels.self, all deltas, JSON deltas from selectable paths or alldetas and JSON deltas) to remote broker/server
 
